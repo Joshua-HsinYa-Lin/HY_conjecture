@@ -1,0 +1,457 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={The Hsin Ya Conjecture},
+  pdfauthor={Joshua Lin}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\title{The Hsin Ya Conjecture on the Map $a^{2}+b\mapsto a+b$}
+\author{Joshua Lin}
+\date{June 2019}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Let $a^{2}$ be the largest square that does not exceed the natural number $x$, write $x=a^{2}+b$, and put $f(x)=a+b$. The Hsin Ya conjecture, or HY conjecture, consists of five statements about the repeated application of $f$. We give each statement a precise form and prove it. The map $f$ preserves parity, so every even number $x\ge 2$ reaches $2$ and every odd number $x\ge 3$ reaches $3$. For $x>18$ this takes at most $\ceil{\log_{2}\log_{2}(x/9)}+4$ steps, and the steps form two trees. The natural numbers are divided into eight sets of decreasing weight. By a theorem of Sharkovskii, if a continuous map of an interval has a cycle whose length lies in one of these sets, then the same is true of every set of smaller weight except $\{0\}$. Finally, we apply the step $a^{2}+b\mapsto a+b$ to complex numbers. If $b$ may take two values whose distance is at least $2+\sqrt{2}$, then the numbers that are reached approach a fractal. This set is made up of smaller images of itself, and it has infinite length and zero area.
+\end{abstract}
+
+\section{Introduction}
+
+Every natural number $x$ can be written as $x=a^{2}+b$ with integers $a,b\ge 0$. Replacing $x$ by $a+b$ gives a new number, and this step can be repeated. With $a$ as large as possible at each step, two examples are
+\begin{align*}
+  &10=3^{2}+1 \;\longrightarrow\; 4=2^{2}+0 \;\longrightarrow\; 2=1^{2}+1 \;\longrightarrow\; 2, \\
+  &33=5^{2}+8 \;\longrightarrow\; 13=3^{2}+4 \;\longrightarrow\; 7=2^{2}+3 \;\longrightarrow\; 5=2^{2}+1 \;\longrightarrow\; 3=1^{2}+2 \;\longrightarrow\; 3.
+\end{align*}
+These examples come from a handwritten note in which the author states the Hsin Ya conjecture, called the HY conjecture for short. It consists of five statements.
+
+\begin{conjecture}[Hsin Ya]\label{conj:hy}
+\leavevmode
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\arabic{enumi})}
+\item The repeated step is the recurrence $x_{n+1}=\sqrt{x_{n}-r}+r$, where $\sqrt{x_{n}-r}$ and $r$ are integers.
+\item The natural numbers are divided into eight sets: $\alpha=\{3\}$; $\beta$, the odd multiples of $3$ from $9$ on; $\gamma$, the odd numbers from $5$ on that are not multiples of $3$; $\Delta$, twice the odd numbers from $3$ on; $\varepsilon$, the multiples of $4$ that are not powers of $2$; $\theta$, the powers $2^{n}$ with $n\ge 1$; $\iota=\{1\}$; and $\lambda=\{0\}$. Together they form a totally ordered set, without repetition.
+\item The sets carry weights, which decrease from $\alpha$ to $\lambda$. If one of the sets exists, then every set of smaller weight exists.
+\item The recurrence in (1) can be drawn as a tree.
+\item If the recurrence is applied to the complex numbers, then a fractal appears.
+\end{enumerate}
+\end{conjecture}
+
+In (3), a set exists if at least one of its members exists. Section~\ref{sec:weights} makes this precise. Table~\ref{tab:status} shows the form in which each statement is proved. The main results are Theorem~\ref{thm:endpoints} on the natural numbers and Theorem~\ref{thm:fractal} on the complex numbers.
+
+\begin{table}[ht]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{The form in which the five statements are proved.}
+\label{tab:status}
+\begin{tabular}{clc}
+\toprule
+Statement & Result & Section \\
+\midrule
+(1) & holds for every natural number, with $r\ge 0$ & \ref{sec:map} \\
+(2) & every natural number lies in one and only one set; the order is total & \ref{sec:sets} \\
+(3) & holds for the lengths of cycles, in three cases & \ref{sec:weights} \\
+(4) & the steps form two trees, with roots $2$ and $3$ & \ref{sec:trees} \\
+(5) & holds if $r$ may take two values whose distance is at least $2+\sqrt{2}$ & \ref{sec:complex} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Changes to the note]\label{rem:changes}
+The note was written in June 2019. The proofs were added later, and the statements above differ from the note in the following points. In (1) the note asks for $r\ne 0$, although its own examples $4=2^{2}+0$ and $1=1^{2}+0$ use $r=0$. In (2) it defines $\varepsilon$ as four times the odd numbers, so that $24$, $40$, $48$, $56$, $72$ and infinitely many other numbers lie in none of the sets. It also counts $3$ in both $\alpha$ and $\beta$, and $1$ in both $\gamma$ and $\iota$. In (3) it says that all members of a set exist as soon as one of them does; here the set exists as soon as one member does. In (5) it speaks of positive and negative rational numbers; here the complex numbers are meant, where every number has a square root.
+\end{remark}
+
+\section{The map}\label{sec:map}
+
+Let $\N=\{0,1,2,\dots\}$.
+
+\begin{definition}\label{def:map}
+For $x\in\N$ let $a=\floor{\sqrt{x}}$ and $r=x-a^{2}$. Put $f(x)=a+r$.
+\end{definition}
+
+Since $a^{2}\le x<(a+1)^{2}$, we have $0\le r\le 2a$. Moreover $a=\sqrt{x-r}$, so the sequence $x_{n+1}=f(x_{n})$ satisfies
+\[
+  x_{n+1} = \sqrt{x_{n}-r_{n}}+r_{n}, \qquad r_{n} = x_{n}-\floor{\sqrt{x_{n}}}^{2}.
+\]
+This is statement (1). The sequence reaches $0$ only if it starts there.
+
+Other integers $a,b\ge 0$ with $x=a^{2}+b$ could be used as well. The note says that the purpose of $f$ is to make the number smaller, and the next lemma shows that Definition~\ref{def:map} makes it as small as possible.
+
+\begin{lemma}\label{lem:smallest}
+Let $x\in\N$. If $x=u^{2}+v$ with $u,v\in\N$, then $u+v=x-u(u-1)$. The smallest value of $u+v$ is $f(x)$.
+\end{lemma}
+
+\begin{proof}
+We have $u+v=u+x-u^{2}=x-u(u-1)$. For $u=0,1,2,3,\dots$ the numbers $u(u-1)$ are $0,0,2,6,\dots$, and they do not decrease. Since $u\le\floor{\sqrt{x}}=a$, the value $x-u(u-1)$ is smallest for $u=a$, where it equals $f(x)$.
+\end{proof}
+
+The values $f(0),f(1),f(2),\dots$ are $0,1,2,3,2,3,4,5,6,3,\dots$: on the block $a^{2},a^{2}+1,\dots,a^{2}+2a$ the map takes the values $a,a+1,\dots,3a$. Written one block after another, these values form sequence A216209 of the On-Line Encyclopedia of Integer Sequences~\cite{oeis}, which also records the formula $f(n)=\floor{\sqrt{n}}-\floor{\sqrt{n}}^{2}+n$. We found no entry there for the repeated application of $f$, for the step counts $T(x)$ of Section~\ref{sec:endpoints}, or for the numbers $4,6,8,14,34,166,3246,1172888$ that appear there.
+
+\section{Where every number ends}\label{sec:endpoints}
+
+\begin{samepage}
+\begin{theorem}[Endpoints]\label{thm:endpoints}
+\leavevmode
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item $f(x)=x$ if and only if $x\in\{0,1,2,3\}$.
+\item If $x\ge 4$, then $2\le f(x)\le x-2$, and $f(x)$ has the same parity as $x$.
+\item Under repeated application of $f$, every even $x\ge 2$ reaches $2$ and every odd $x\ge 3$ reaches $3$.
+\end{enumerate}
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+By Lemma~\ref{lem:smallest}, $f(x)=x-a(a-1)$ with $a=\floor{\sqrt{x}}$. The product $a(a-1)$ of two consecutive integers is even, so $f(x)$ and $x$ have the same parity. The product is $0$ exactly when $a\le 1$, that is, when $x\le 3$. This proves (a).
+
+If $x\ge 4$, then $a\ge 2$. Hence $a(a-1)\ge 2$ and $f(x)\le x-2$. Also $f(x)=a+r\ge a\ge 2$. This proves (b).
+
+By (b), as long as the terms of the sequence are at least $4$, each step lowers them by at least $2$, and no term falls below $2$. After finitely many steps the sequence therefore reaches $2$ or $3$, where it stays by (a). Since parity is preserved, it reaches $2$ from an even number and $3$ from an odd number. This proves (c).
+\end{proof}
+
+The result does not depend on taking $a$ as large as possible. If $x$ is written as $u^{2}+v$ with $u\le 1$, then $u+v=x$ and nothing changes. Every other choice leads to the same endpoint.
+
+\begin{corollary}\label{cor:choice}
+Suppose that, as long as the current number is at least $4$, it is written in any way as $u^{2}+v$ with $u\ge 2$ and $v\ge 0$, and replaced by $u+v$. Then every even number $x\ge 2$ ends at $2$, and every odd number $x\ge 3$ ends at $3$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:smallest}, $u+v=x-u(u-1)$. Since $u\ge 2$, this is smaller than $x$ by an even number that is at least $2$. Also $u+v\ge 2$. The last step in the proof of Theorem~\ref{thm:endpoints} applies without change.
+\end{proof}
+
+Let $T(x)$ be the number of steps that $f$ needs to take $x$ into $\{0,1,2,3\}$.
+
+\begin{theorem}[Number of steps]\label{thm:steps}
+If $x\le 18$, then $T(x)\le 4$. If $x>18$, then
+\[
+  T(x) \le \ceil{\log_{2}\log_{2}(x/9)}+4.
+\]
+\end{theorem}
+
+\begin{proof}
+The first claim is a direct check. For the second, $r\le 2a$ gives $f(x)=a+r\le 3a\le 3\sqrt{x}$, so
+\[
+  \frac{f(x)}{9} \le \sqrt{\frac{x}{9}}.
+\]
+Let $x_{0}=x$ and $x_{k+1}=f(x_{k})$. By induction, $x_{k}/9\le (x/9)^{1/2^{k}}$. Now let $x>18$ and $k=\ceil{\log_{2}\log_{2}(x/9)}$. Then $2^{k}\ge\log_{2}(x/9)$, so $(x/9)^{1/2^{k}}\le 2$ and $x_{k}\le 18$. By the first claim, at most $4$ further steps are needed.
+\end{proof}
+
+For example, every number below $10^{100}$ needs at most $13$ steps. A computer search up to $10^{7}$ shows that the smallest numbers that need $1,2,\dots,8$ steps are $4$, $6$, $8$, $14$, $34$, $166$, $3246$ and $1172888$.
+
+\section{The trees}\label{sec:trees}
+
+\begin{proposition}\label{prop:preimages}
+Let $y\in\N$. The solutions of $f(x)=y$ are the numbers $x=u^{2}+y-u$ with $\ceil{y/3}\le u\le y$. There are $\floor{2y/3}+1$ of them.
+\end{proposition}
+
+\begin{proof}
+Write $x=u^{2}+r$ with $u=\floor{\sqrt{x}}$, so that $0\le r\le 2u$. Then $f(x)=y$ means $r=y-u$, and the condition $0\le y-u\le 2u$ says that $y/3\le u\le y$. Different values of $u$ give different numbers $x$, because $u=\floor{\sqrt{x}}$. The number of integers $u$ with $\ceil{y/3}\le u\le y$ is $y-\ceil{y/3}+1=\floor{2y/3}+1$.
+\end{proof}
+
+Draw an arrow from $x$ to $f(x)$ for every $x\ge 4$. This gives the tree diagram of statement (4). Figure~\ref{fig:trees} shows it for the numbers up to $40$.
+
+\begin{theorem}[Trees]\label{thm:trees}
+The arrows form two infinite trees. The tree with root $2$ contains the even numbers $x\ge 2$, and the tree with root $3$ contains the odd numbers $x\ge 3$. The numbers $0$ and $1$ are not joined to any other number. The number of arrows that arrive at $y$ is $1$ for $y=2$, it is $2$ for $y=3$, and it is $\floor{2y/3}+1$ for $y\ge 4$.
+\end{theorem}
+
+\begin{proof}
+One arrow leaves each $x\ge 4$, and it leads to a smaller number. There are therefore no cycles, and by Theorem~\ref{thm:endpoints}(c) the arrows lead from each even number $x\ge 4$ to $2$ and from each odd number $x\ge 5$ to $3$. By Theorem~\ref{thm:endpoints}(b), $f(x)\ge 2$ for $x\ge 4$, so no arrow arrives at $0$ or $1$. The solutions of $f(x)=2$ are $2$ and $4$, and the solutions of $f(x)=3$ are $3$, $5$ and $9$. This gives one arrow at $2$ and two arrows at $3$. For $y\ge 4$ we have $f(y)\ne y$, so every solution counted in Proposition~\ref{prop:preimages} gives an arrow.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.6cm, y=1cm, every node/.style={inner sep=2pt, font=\small}, arrow/.style={->, >=stealth, thin}]
+  \node (n2) at (8.375,0) {\textbf{2}};
+  \node (n4) at (8.375,-1) {4};
+  \node (n6) at (4.75,-2) {6};
+  \node (n10) at (10,-2) {10};
+  \node (n16) at (12,-2) {16};
+  \node (n8) at (1.5,-3) {8};
+  \node (n12) at (4.5,-3) {12};
+  \node (n18) at (6,-3) {18};
+  \node (n26) at (7,-3) {26};
+  \node (n36) at (8,-3) {36};
+  \node (n22) at (9,-3) {22};
+  \node (n30) at (10,-3) {30};
+  \node (n40) at (11,-3) {40};
+  \node (n14) at (0,-4) {14};
+  \node (n20) at (1,-4) {20};
+  \node (n28) at (2,-4) {28};
+  \node (n38) at (3,-4) {38};
+  \node (n24) at (4,-4) {24};
+  \node (n32) at (5,-4) {32};
+  \node (n34) at (0,-5) {34};
+  \node (n3) at (20.375,0) {\textbf{3}};
+  \node (n5) at (17.75,-1) {5};
+  \node (n9) at (23,-1) {9};
+  \node (n7) at (15,-2) {7};
+  \node (n11) at (18,-2) {11};
+  \node (n17) at (19.5,-2) {17};
+  \node (n25) at (20.5,-2) {25};
+  \node (n15) at (21.5,-2) {15};
+  \node (n21) at (22.5,-2) {21};
+  \node (n29) at (23.5,-2) {29};
+  \node (n39) at (24.5,-2) {39};
+  \node (n13) at (13.5,-3) {13};
+  \node (n19) at (14.5,-3) {19};
+  \node (n27) at (15.5,-3) {27};
+  \node (n37) at (16.5,-3) {37};
+  \node (n23) at (17.5,-3) {23};
+  \node (n31) at (18.5,-3) {31};
+  \node (n35) at (21.5,-3) {35};
+  \node (n33) at (13.5,-4) {33};
+  \foreach \child/\parent in {4/2,6/4,10/4,16/4,8/6,12/6,18/6,26/6,36/6,22/10,30/10,40/10,14/8,20/8,28/8,38/8,24/12,32/12,34/14}
+    \draw[arrow] (n\child) -- (n\parent);
+  \foreach \child/\parent in {5/3,9/3,7/5,11/5,17/5,25/5,15/9,21/9,29/9,39/9,13/7,19/7,27/7,37/7,23/11,31/11,35/15,33/13}
+    \draw[arrow] (n\child) -- (n\parent);
+\end{tikzpicture}
+\caption{The trees with roots $2$ and $3$, for the numbers up to $40$. An arrow leads from $x$ to $f(x)$.}
+\label{fig:trees}
+\end{figure}
+
+At least one arrow arrives at every $y\ge 2$, so no branch of the two trees comes to an end. If every choice with $u\ge 2$ in Corollary~\ref{cor:choice} is drawn as well, more arrows appear, but each of them still leads to a smaller number in the same tree.
+
+\section{The eight sets}\label{sec:sets}
+
+\begin{definition}\label{def:sets}
+The eight sets of statement (2) are
+\begin{align*}
+  \alpha &= \{3\}, \\
+  \beta &= \{m : m \text{ odd},\ 3\mid m,\ m>3\} = \{9,15,21,\dots\}, \\
+  \gamma &= \{m : m \text{ odd},\ 3\nmid m,\ m>1\} = \{5,7,11,\dots\}, \\
+  \Delta &= \{2m : m \text{ odd},\ m\ge 3\} = \{6,10,14,\dots\}, \\
+  \varepsilon &= \{2^{k}m : k\ge 2,\ m \text{ odd},\ m\ge 3\} = \{12,20,24,\dots\}, \\
+  \theta &= \{2^{k} : k\ge 1\} = \{2,4,8,\dots\}, \\
+  \iota &= \{1\}, \\
+  \lambda &= \{0\}.
+\end{align*}
+\end{definition}
+
+\begin{samepage}
+\begin{theorem}[Eight sets]\label{thm:sets}
+\leavevmode
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item Every natural number lies in one and only one of the eight sets.
+\item The tree with root $3$ is $\alpha\cup\beta\cup\gamma$, and the tree with root $2$ is $\Delta\cup\varepsilon\cup\theta$. The sets $\iota$ and $\lambda$ hold the two numbers that lie in no tree.
+\end{enumerate}
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+The number $0$ lies only in $\lambda$. A number $x\ge 1$ can be written in one way as $x=2^{k}m$ with $k\ge 0$ and $m$ odd. If $m=1$, then $x$ lies in $\iota$ for $k=0$ and in $\theta$ for $k\ge 1$. If $m\ge 3$ and $k=0$, then $x$ lies in $\alpha$, $\beta$ or $\gamma$, according to whether $x=3$, or $x>3$ is divisible by $3$, or $x$ is not divisible by $3$. If $m\ge 3$ and $k\ge 1$, then $x$ lies in $\Delta$ for $k=1$ and in $\varepsilon$ for $k\ge 2$. These cases exclude each other and cover every number, which proves (a). The sets $\alpha$, $\beta$, $\gamma$ together hold the odd numbers $x\ge 3$, and $\Delta$, $\varepsilon$, $\theta$ together hold the even numbers $x\ge 2$. Theorem~\ref{thm:trees} now gives (b).
+\end{proof}
+
+Within $\alpha$, $\beta$, $\gamma$, $\Delta$ and $\varepsilon$ the numbers are arranged from small to large, and within $\theta$ from large to small. We say that $x$ has a larger weight than $y$, and write $x\succ y$, if the set of $x$ comes before the set of $y$ in the list $\alpha,\beta,\gamma,\Delta,\varepsilon,\theta,\iota,\lambda$, or if both numbers lie in the same set and $x$ comes first there. This gives
+\begin{align*}
+  3 &\succ 9\succ 15\succ 21\succ\cdots\succ 5\succ 7\succ 11\succ\cdots\succ 6\succ 10\succ 14\succ\cdots \\
+    &\succ 12\succ 20\succ 24\succ\cdots\succ 8\succ 4\succ 2\succ 1\succ 0.
+\end{align*}
+By Theorem~\ref{thm:sets}(a), any two different natural numbers can be compared in this way, so $\succ$ is a total order on $\N$. This proves statement (2).
+
+\section{Complex numbers}\label{sec:complex}
+
+Every complex number $z\ne 0$ has two square roots. If $z$ has length $\rho$ and angle $\varphi$, then one root has length $\sqrt{\rho}$ and angle $\varphi/2$, and the other root is its negative. In particular, negative numbers have square roots. The step $x=a^{2}+b\mapsto a+b$ can therefore be applied to every complex number $x$ with any complex number $b$. For $b=r$ it leads from $x$ to the numbers
+\[
+  x' = r\pm\sqrt{x-r},
+\]
+and this is the recurrence in statement (1). Put $g_{r}(z)=(z-r)^{2}+r$. A step with the value $r$ leads from $x$ to $x'$ if and only if $g_{r}(x')=x$.
+
+As in Section~\ref{sec:trees}, the steps can be drawn as a tree. It starts at a number $x_{0}$, and the numbers that are reached after $n$ steps form its $n$-th level. We ask which set the levels approach when $n$ grows.
+
+\subsection*{One value}
+
+\begin{proposition}\label{prop:one}
+Let $r$ be a complex number, and let every step use the value $r$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item If $x_{0}\ne r$, then the $n$-th level consists of $2^{n}$ equally spaced points on the circle with center $r$ and radius $\abs{x_{0}-r}^{1/2^{n}}$. The levels approach the circle $\abs{x-r}=1$.
+\item For every $n\ge 1$ there are $n$ different numbers such that a step leads from each of them to the next one, and from the last one to the first.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Put $u=x-r$. A step leads from $u$ to the numbers $u'$ with $u'^{2}=u$. The $n$-th level therefore consists of the solutions of $u^{2^{n}}=x_{0}-r$, which gives (a). For (b) let $u=\exp(2\pi i/(2^{n}-1))$. Then $u^{2^{n}}=u$, and the numbers $u,u^{2},u^{4},\dots,u^{2^{n-1}}$ are different. Each of them is the square of the one before, so a step leads from each number to the one before it, and from $u$ to $u^{2^{n-1}}$. In reverse order these numbers have the required property.
+\end{proof}
+
+A circle is not a fractal, so one value of $r$ is not enough for statement (5).
+
+\subsection*{Two values}
+
+On the natural numbers the value of $r$ changes from step to step. We now allow two complex values $r_{1}$ and $r_{2}$. Each step may use either of them, with either square root. Write $g_{k}$ for $g_{r_{k}}$, and let $D=\abs{r_{1}-r_{2}}$. For a set $S$ of complex numbers let
+\[
+  \Phi(S) = g_{1}^{-1}(S)\cup g_{2}^{-1}(S)
+\]
+be the set of all numbers that are reached from $S$ in one step. The $n$-th level of the tree is then $\Phi^{n}(\{x_{0}\})$. Let
+\[
+  K = \{x : 1\le\abs{x-r_{k}}\le(D-1)^{2} \text{ for } k=1,2\}.
+\]
+
+\begin{lemma}\label{lem:region}
+If $D\ge 2+\sqrt{2}$, then $\Phi(K)\subset K$.
+\end{lemma}
+
+\begin{proof}
+Let $x\in K$ and $x'=r_{k}\pm\sqrt{x-r_{k}}$. Then $\abs{x'-r_{k}}=\sqrt{\abs{x-r_{k}}}$ lies between $1$ and $D-1$, and $D-1\le(D-1)^{2}$. If $r_{j}$ is the other value, the triangle inequality gives
+\[
+  1 = D-(D-1) \le \abs{x'-r_{j}} \le D+(D-1) = 2D-1.
+\]
+Finally $2D-1\le(D-1)^{2}$, because $D^{2}-4D+2\ge 0$ for $D\ge 2+\sqrt{2}$.
+\end{proof}
+
+\begin{theorem}[Fractal]\label{thm:fractal}
+Let $D\ge 2+\sqrt{2}$. There is a nonempty compact set $J\subset K$ with the following properties.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item $J=\Phi(J)$. Thus $J$ is made up of its own images under the possible steps.
+\item For every starting number $x_{0}\in K$ the levels of the tree approach $J$. There is a number $L$, which depends only on $D$, such that every point of the $n$-th level has distance at most $L/2^{n}$ from $J$, and every point of $J$ has distance at most $L/2^{n}$ from the $n$-th level.
+\item $J$ has infinite length. It contains infinitely many disjoint families of closed curves, and the total length of each family is at least $2\pi/(D+1)$.
+\item $J$ has area $0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:region}, $K\supset\Phi(K)\supset\Phi^{2}(K)\supset\cdots$. These sets are compact and not empty. Let $J$ be their intersection, which is also compact and not empty.
+
+(a) Let $x'\in J$. For every $n$ the number $x'$ lies in $\Phi^{n+1}(K)$, so $g_{1}(x')$ or $g_{2}(x')$ lies in $\Phi^{n}(K)$. One index $k$ occurs for infinitely many $n$. Since the sets decrease, $g_{k}(x')$ lies in all of them. Hence $g_{k}(x')\in J$ and $x'\in\Phi(J)$. Conversely, if $x'\in\Phi(J)$, then $g_{k}(x')\in J$ for some $k$. Hence $x'\in\Phi^{n+1}(K)$ for every $n$, and $x'\in J$.
+
+(b) Let $C_{k}$ be the circle $\abs{x-r_{k}}=1$. Since $D>3$, we have $D+1\le(D-1)^{2}$, so both circles lie in $K$. The region $K$ is the intersection of two discs of radius $(D-1)^{2}$, without the two disjoint open discs that are bounded by $C_{1}$ and $C_{2}$. Any two points $x,y\in K$ can therefore be joined by a curve in $K$ of length at most $L=2(D-1)^{2}+2\pi$: follow the segment from $x$ to $y$, and go around the two open discs along $C_{1}$ and $C_{2}$ where necessary.
+
+Let a step with the value $r_{k}$ lead from $x$ to $x'$. Since $\abs{z-r_{k}}\ge 1$ on $K$, the square root of $z-r_{k}$ can be followed along the curve. This gives a curve from $x'$ to a number $y'$ that is reached from $y$ by a step with the same value. The derivative of the square root has absolute value $1/(2\sqrt{\abs{z-r_{k}}})\le 1/2$, so the new curve is at most half as long. It lies in $\Phi(K)\subset K$, and the argument can be repeated. After $n$ steps, every point of $\Phi^{n}(\{x\})$ has distance at most $L/2^{n}$ from some point of $\Phi^{n}(\{y\})$.
+
+For $x=x_{0}$ and $y\in J$ we have $\Phi^{n}(\{y\})\subset J$ by (a), which gives the first half of (b). For the second half let $z\in J$. By (a) there is $y\in J$ with $z\in\Phi^{n}(\{y\})$, and the argument with $x_{0}$ and $y$ exchanged gives a point of $\Phi^{n}(\{x_{0}\})$ whose distance from $z$ is at most $L/2^{n}$.
+
+(c) We have $g_{k}^{-1}(C_{k})=C_{k}\subset K$, so $C_{k}\subset\Phi^{n}(K)$ for every $n$, and $C_{k}\subset J$. Let $\Gamma_{n}$ be the set of numbers that are reached from $C_{2}$ by $n$ steps with the value $r_{1}$. By (a), $\Gamma_{n}\subset J$. It consists of the numbers $r_{1}+u$ for which $v=u^{2^{n}}$ satisfies $r_{1}+v\in C_{2}$, and for these $D-1\le\abs{v}\le D+1$. Since $C_{2}$ does not surround $r_{1}$, the set $\Gamma_{n}$ consists of $2^{n}$ closed curves. The derivative of $v\mapsto v^{1/2^{n}}$ has absolute value $2^{-n}\abs{v}^{2^{-n}-1}$, so the total length of $\Gamma_{n}$ is
+\[
+  \int_{C_{2}}\abs{v}^{2^{-n}-1}\,ds \ge \int_{C_{2}}\frac{ds}{\abs{v}} \ge \frac{2\pi}{D+1}.
+\]
+On $\Gamma_{n}$ the distance from $r_{1}$ lies between $(D-1)^{1/2^{n}}$ and $(D+1)^{1/2^{n}}$. Since $D>3$, we have $\sqrt{D+1}<D-1$, so $\Gamma_{n+1}$ lies closer to $r_{1}$ than $\Gamma_{n}$. The sets $\Gamma_{0},\Gamma_{1},\Gamma_{2},\dots$ are therefore disjoint, and $J$ has infinite length.
+
+(d) The map $g_{k}$ takes two points to each $x\ne r_{k}$, and near a point $z$ it multiplies areas by $\abs{g_{k}'(z)}^{2}=4\abs{z-r_{k}}^{2}=4\abs{g_{k}(z)-r_{k}}$. For a compact set $S\subset K$ this gives
+\[
+  \operatorname{area}(\Phi(S)) \le \int_{S}\left(\frac{1}{2\abs{x-r_{1}}}+\frac{1}{2\abs{x-r_{2}}}\right)dA(x).
+\]
+The distances $s=\abs{x-r_{1}}$ and $t=\abs{x-r_{2}}$ satisfy $s,t\ge 1$ and $s+t\ge D$. Under these conditions $1/s+1/t$ is largest when one distance is $1$ and the other is $D-1$. The integrand is therefore at most $q=D/(2(D-1))$, and $q<1$ because $D>2$. It follows that the area of $\Phi^{n}(K)$ is at most $q^{n}$ times the area of $K$. Since $J\subset\Phi^{n}(K)$ for every $n$, the area of $J$ is $0$.
+\end{proof}
+
+There is no single definition of a fractal. Typical features are detail at every scale and similarity of the whole to its parts; see~\cite[Introduction]{falconer}. The set $J$ has both. It is too long to have a finite length and too thin to have a positive area. In this sense statement (5) holds. In complex dynamics, $J$ is known as the Julia set of the semigroup generated by $g_{1}$ and $g_{2}$; see~\cite{hinkkanen}.
+
+The values $r_{1}=0$ and $r_{2}=4$ satisfy the condition of Theorem~\ref{thm:fractal}. In this case $K$ contains the natural numbers $1$, $2$, $3$, $5$, $6$, $7$, $8$ and $9$, and the tree can start at any of them. Figure~\ref{fig:fractal} shows the set $J$. Numerical estimates from the contraction rates of the steps and from counting boxes both give a dimension of about $1.32$. We do not prove this value.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.575in, y=0.575in, every node/.style={inner sep=0pt}]
+  \node at (1.45,0) {\includegraphics[width=4.485in]{fractal.png}};
+  \fill (0,0) circle (1.2pt) node[above=4pt] {$0$};
+  \fill (4,0) circle (1.2pt) node[above=4pt] {$4$};
+  \draw[dashed] (1.62,-0.64) rectangle (2.34,0.64);
+  \node at (7.2704,0) {\includegraphics[height=3.0475in]{fractal_zoom.png}};
+  \draw[dashed] (5.78,-2.65) rectangle (8.761,2.65);
+\end{tikzpicture}
+\caption{Left: the set $J$ for $r_{1}=0$ and $r_{2}=4$. Right: the part in the dashed rectangle, enlarged about four times. Steps with the value $0$ lead to it from the part around $4$, which it resembles.}
+\label{fig:fractal}
+\end{figure}
+
+\begin{remark}\label{rem:close}
+Some distance between the two values is needed. Let $r_{1}=0$ and $r_{2}=1$, and let the tree start on the circle $\abs{x}=1$. By Proposition~\ref{prop:one}(a), its points are dense on this circle, which passes through $1$. Let $0<\abs{w_{0}}<1$. For large $n$ choose a point $1+u$ of the tree on the circle such that $\abs{u}^{1/2^{n}}$ is close to $\abs{w_{0}}$. Then $n$ steps with the value $1$ lead to the points $1+w$ with $w^{2^{n}}=u$. These are equally spaced on a circle around $1$ whose radius is close to $\abs{w_{0}}$, and one of them is close to $1+w_{0}$. The tree therefore comes arbitrarily close to every point of the disc $\abs{x-1}\le 1$, and its limit set has positive area.
+\end{remark}
+
+\begin{remark}[Why two values]\label{rem:two}
+In statement (1), $r$ may be any integer for which $x_{n}-r$ is a square. Over the complex numbers every number is a square, so every integer would be allowed. The values $0$ and $1$ would then be among them, and Remark~\ref{rem:close} shows that the limit set would contain a disc. Some restriction on $r$ is therefore needed for a fractal. Theorem~\ref{thm:fractal} restricts $r$ to two values, which may be integers, such as $0$ and $4$. Iterating several maps in any order in this way is the setting of the dynamics of semigroups of rational maps, which Hinkkanen and Martin began~\cite{hinkkanen}.
+\end{remark}
+
+\section{The weights}\label{sec:weights}
+
+By Section~\ref{sec:sets}, the eight sets have decreasing weights from $\alpha$ to $\lambda$. Statement (3) says that if one of the sets exists, then every set of smaller weight exists. Here \emph{exists} is meant as follows.
+
+\begin{definition}[Existence]\label{def:existence}
+Let $g$ be a map of a set into itself, or the recurrence of Section~\ref{sec:complex}. A \emph{cycle} of length $n\ge 1$ consists of $n$ different points such that a step leads from each of them to the next one, and from the last one to the first. A number $n\ge 1$ \emph{exists} for $g$ if $g$ has a cycle of length $n$. The number $0$ exists for every $g$, because no step is needed to return to a point. One of the eight sets \emph{exists} for $g$ if at least one of its members exists for $g$.
+\end{definition}
+
+The order $\succ$ resembles the order in a theorem of Sharkovskii on continuous maps. Sharkovskii's order of the positive integers is
+\[
+  3\triangleright 5\triangleright 7\triangleright\cdots\triangleright 2\cdot 3\triangleright 2\cdot 5\triangleright\cdots\triangleright 4\cdot 3\triangleright 4\cdot 5\triangleright\cdots\triangleright 8\triangleright 4\triangleright 2\triangleright 1.
+\]
+
+\begin{theorem}[Sharkovskii~\cite{sharkovskii}; see also~\cite{burns}]\label{thm:sharkovskii}
+Let $g$ be a continuous map of an interval into itself. If $g$ has a cycle of length $m$ and $m\triangleright n$, then $g$ has a cycle of length $n$. Conversely, for every $m$ there is such a map that has a cycle of length $m$ but no cycle of a length $n$ with $n\triangleright m$.
+\end{theorem}
+
+\begin{theorem}[Weight law]\label{thm:weights}
+In each of the following cases, if one of the eight sets exists for $g$, then every set of smaller weight exists for $g$.
+\begin{enumerate}
+\renewcommand{\labelenumi}{(\alph{enumi})}
+\item $g$ is the map $f$ on the natural numbers.
+\item $g$ is a continuous map of an interval into itself.
+\item $g$ is the recurrence on the complex numbers, with one or two values of $r$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The set $\lambda$ exists for every $g$, so only the sets from $\alpha$ to $\iota$ need to be considered.
+
+(a) By Theorem~\ref{thm:endpoints}, $f(x)<x$ for $x\ge 4$ and $f(x)=x$ for $x\le 3$. Every cycle of $f$ therefore has length $1$. Only $\iota$ and $\lambda$ exist, and $\lambda$ is the only set of smaller weight than $\iota$.
+
+(b) Let $m$ be a cycle length of $g$ that lies in the given set. In Sharkovskii's order the number $3$ comes first. An odd number $m\ge 5$ comes before all larger odd numbers, before all even numbers and before $1$.
+
+If the set is $\alpha$, then $m=3$, and every number exists. If the set is $\beta$, then $m+2$ is odd and not divisible by $3$. Hence $m+2\in\gamma$ exists, and so do all even numbers and $1$. If the set is $\gamma$, then all even numbers and $1$ exist. If the set is $\Delta$, then $m=2q$ with $q\ge 3$ odd, and $m$ comes before $12\in\varepsilon$, $2\in\theta$ and $1\in\iota$. If the set is $\varepsilon$, then $m$ comes before $2\in\theta$ and $1\in\iota$. If the set is $\theta$, then $m$ comes before $1\in\iota$. In every case, each set of smaller weight contains a number that exists.
+
+(c) By Proposition~\ref{prop:one}(b), the recurrence with one value has cycles of every length. With two values, the steps that use only one of them give the same cycles. All eight sets therefore exist.
+\end{proof}
+
+\begin{remark}[Single numbers]\label{rem:single}
+For $\alpha$ the proof of (b) gives more: if a continuous map of an interval has a cycle of length $3$, then every natural number exists for it. In general the law speaks about sets and not about single numbers. By the second part of Theorem~\ref{thm:sharkovskii} there is a continuous map that has a cycle of length $7$ but none of length $5$, although both numbers lie in $\gamma$.
+\end{remark}
+
+\section{Conclusion}
+
+The five statements of the HY conjecture hold in the form given in Table~\ref{tab:status}. On the natural numbers the step $a^{2}+b\mapsto a+b$ preserves parity, so every even number $x\ge 2$ ends at $2$ and every odd number $x\ge 3$ ends at $3$. On the complex numbers the same step, with two values of $b$ that are far enough apart, leads to a fractal. One question remains open: how close can the two values be if the limit set is to have area $0$?
+
+\begin{thebibliography}{9}
+
+\bibitem{burns}
+K.~Burns and B.~Hasselblatt, The Sharkovsky theorem: a natural direct proof, \emph{American Mathematical Monthly} \textbf{118} (2011), no.~3, 229--244.
+
+\bibitem{falconer}
+K.~Falconer, \emph{Fractal Geometry: Mathematical Foundations and Applications}, 3rd ed., Wiley, Chichester, 2014.
+
+\bibitem{hinkkanen}
+A.~Hinkkanen and G.~J. Martin, The dynamics of semigroups of rational functions~I, \emph{Proceedings of the London Mathematical Society} (3) \textbf{73} (1996), no.~2, 358--384.
+
+\bibitem{oeis}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A216209, \url{https://oeis.org/A216209}, accessed December 2026.
+
+\bibitem{sharkovskii}
+A.~N. Sharkovskii, Coexistence of cycles of a continuous map of the line into itself, \emph{Ukrainskii Matematicheskii Zhurnal} \textbf{16} (1964), 61--71 (in Russian). English translation in \emph{International Journal of Bifurcation and Chaos} \textbf{5} (1995), 1263--1273.
+
+\end{thebibliography}
+
+\end{document}
