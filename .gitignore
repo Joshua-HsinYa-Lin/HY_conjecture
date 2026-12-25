@@ -5,6 +5,7 @@
 !/HY_Conjecture_Illustration.png
 !/paper/*.png
 !/draw/examples/*.png
+!/note/*.jpg
 
 *.aux
 *.log
