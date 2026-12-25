@@ -1,3 +1,17 @@
 *.png
 *.jpg
 *.exe
+
+!/HY_Conjecture_Illustration.png
+!/paper/*.png
+!/draw/examples/*.png
+
+*.aux
+*.log
+*.out
+/paper/*.pdf
+
+/check_HY_conjecture
+/draw/draw_fractal
+/draw/test_draw_fractal
+/draw/test_output/
