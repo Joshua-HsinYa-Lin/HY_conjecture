@@ -4,16 +4,24 @@
 
 This repository recreates the HY conjecture from June 2019. The Hsin Ya conjecture, or HY conjecture for short, comes from a handwritten note that Joshua Lin wrote in June 2019. The note makes five statements about a step that turns a number x = a² + b into a + b. The paper [HY_conjecture.pdf](HY_conjecture.pdf) gives each statement a precise form and proves it. Two C programs go with it: one checks the claims of the paper numerically, and the other draws the fractal of the fifth statement.
 
-The statements and the examples come from the note. The corrections, proofs, figures and programs were added in December 2026.
+## The original note
+
+The photo shows the note, written in Chinese in June 2019. It defines the step, works through the examples 10, 1 and 33, and states (1) to (5) without proofs.
+
+<img src="note/HY_note_2019.jpg" alt="The handwritten note of June 2019" width="600">
+
+The statements and the examples in this repository come from the note. The corrections, proofs, figures and programs were added in December 2026. The photo is cropped to the page and not otherwise edited.
 
 ## The step
 
-Write a natural number x as x = a² + b, where a² is the largest square that does not exceed x, and replace x by f(x) = a + b. The note gives two examples:
+Write a natural number x as x = a² + b, where a² is the largest square that does not exceed x, and replace x by f(x) = a + b. Two of the note's examples are:
 
     10 = 3² + 1  →  4 = 2² + 0  →  2 = 1² + 1  →  2
     33 = 5² + 8  →  13 = 3² + 4  →  7 = 2² + 3  →  5 = 2² + 1  →  3 = 1² + 2  →  3
 
 ## The five statements
+
+The table restates the five statements of the note in English, with the corrections that are listed further below.
 
 | | Statement of the note | Form in which the paper proves it | Section |
 |---|---|---|---|
@@ -44,6 +52,7 @@ The paper changes the note in five places, which Section 1 of the paper lists:
 
 | Path | Contents |
 |---|---|
+| [`note/HY_note_2019.jpg`](note/HY_note_2019.jpg) | the photo of the handwritten note of June 2019 |
 | [`HY_conjecture.pdf`](HY_conjecture.pdf) | the paper, 10 pages |
 | [`paper/`](paper) | the LaTeX source of the paper and its two figures |
 | [`src/check_HY_conjecture.c`](src/check_HY_conjecture.c) | a program that checks the claims of the paper numerically |
